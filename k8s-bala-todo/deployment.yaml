@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bala-todo-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: bala-todo-app
+  template:
+    metadata:
+      labels:
+        app: bala-todo-app
+    spec:
+      containers:
+        - name: bala-todo-container
+          image: balachandra9267/bala-todo-app:v1
+          ports:
+            - containerPort: 8000
